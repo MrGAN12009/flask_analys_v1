@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>Анализ данных: {{ filename }}
+                </h3>
+                <a href="{{ url_for('index') }}" class="btn btn-light">
+                    <i class="fas fa-arrow-left me-2"></i>Загрузить новый файл
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if charts %}
+    <div class="row">
+        {% if charts.monthly_sales %}
+        <div class="col-lg-6 mb-4">
+            <div class="chart-container">
+                <h4 class="text-center mb-3">
+                    <i class="fas fa-calendar-alt me-2"></i>Продажи по месяцам
+                </h4>
+                <div class="text-center">
+                    <img src="data:image/png;base64,{{ charts.monthly_sales }}" class="img-fluid" alt="Продажи по месяцам">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if charts.top_products %}
+        <div class="col-lg-6 mb-4">
+            <div class="chart-container">
+                <h4 class="text-center mb-3">
+                    <i class="fas fa-trophy me-2"></i>Топ товары по продажам
+                </h4>
+                <div class="text-center">
+                    <img src="data:image/png;base64,{{ charts.top_products }}" class="img-fluid" alt="Топ товары">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if charts.regional_sales %}
+        <div class="col-lg-6 mb-4">
+            <div class="chart-container">
+                <h4 class="text-center mb-3">
+                    <i class="fas fa-map-marker-alt me-2"></i>Продажи по регионам
+                </h4>
+                <div class="text-center">
+                    <img src="data:image/png;base64,{{ charts.regional_sales }}" class="img-fluid" alt="Продажи по регионам">
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Статистическая информация -->
+    <div class="row">
+        <div class="col-12">
+            <div class="chart-container">
+                <h4 class="text-center mb-3">
+                    <i class="fas fa-table me-2"></i>Статистическая информация
+                </h4>
+                <div class="table-responsive">
+                    {{ data_info|safe }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-warning text-center">
+                <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+                <h4>Не удалось создать графики</h4>
+                <p>Убедитесь, что CSV файл содержит необходимые колонки: date, sales, product, region</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Попробовать другой файл
+                </a>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<!-- Дополнительная информация -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5><i class="fas fa-info-circle me-2"></i>Информация о графиках</h5>
+            <ul class="mb-0">
+                <li><strong>Продажи по месяцам:</strong> показывает динамику продаж во времени</li>
+                <li><strong>Топ товары:</strong> отображает 10 самых продаваемых товаров</li>
+                <li><strong>Продажи по регионам:</strong> показывает распределение продаж по регионам в процентах</li>
+                <li><strong>Статистическая информация:</strong> основные статистические показатели по числовым данным</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
